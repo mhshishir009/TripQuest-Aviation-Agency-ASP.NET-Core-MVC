@@ -1,0 +1,187 @@
+﻿@model FlightReservationViewModel
+
+@{
+    ViewData["Title"] = "Create Reservation";
+    Layout = null;
+}
+
+<div class="mt-4">
+    <h1 class="display-6 text-primary">New Flight Reservation</h1>
+    <p class="text-muted">Fill in the details to book a new flight journey.</p>
+</div>
+<hr />
+
+<form id="createForm" asp-action="Create" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-6 border-end">
+            <h4 class="mb-3">Passenger Details</h4>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PassengerName" class="form-label fw-bold"></label>
+                <input asp-for="PassengerName" class="form-control" placeholder="Full Name as per Passport" />
+                <span asp-validation-for="PassengerName" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="PassportNumber" class="form-label fw-bold"></label>
+                        <input asp-for="PassportNumber" class="form-control" />
+                        <span asp-validation-for="PassportNumber" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="MobileNo" class="form-label fw-bold"></label>
+                        <input asp-for="MobileNo" class="form-control" />
+                        <span asp-validation-for="MobileNo" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="BookingDate" class="form-label fw-bold"></label>
+                        <input asp-for="BookingDate" class="form-control" />
+                        <span asp-validation-for="BookingDate" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="FlightFare" class="form-label fw-bold"></label>
+                        <input asp-for="FlightFare" id="FlightFare" class="form-control" />
+                        <span asp-validation-for="FlightFare" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group form-check mb-3">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsPaid" /> @Html.DisplayNameFor(model => model.IsPaid)
+                </label>
+            </div>
+
+            <div class="row align-items-center mb-4">
+                <div class="col-8">
+                    <label asp-for="ProfileFile" class="form-label fw-bold"></label>
+                    <input asp-for="ProfileFile" type="file" class="form-control" onchange="readUrl(this)">
+                </div>
+                <div class="col-4 text-center">
+                    <img id="imageFile" src="~/Images/NoImage.png" alt="Preview" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button type="button" onclick="CreateReservation()" class="btn btn-primary btn-lg px-5">Confirm Booking</button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg ms-2">Cancel</a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>Transit Routes</h4>
+                <button onclick="AddRoute()" type="button" class="btn btn-success btn-sm">+ Add Route</button>
+            </div>
+            <div id="routesContainer">
+                <table class="table" id="ExTable">
+                    <thead>
+                        <tr>
+                            <th>Flight</th>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Duration</th>
+                            <th>Fare</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    // ড্রপডাউন অপশন তৈরি
+    function generateFlightOptions() {
+        var options = "";
+        @if (ViewBag.AvailableFlights != null)
+        {
+                foreach (var flight in (IEnumerable<dynamic>)ViewBag.AvailableFlights)
+                {
+                        <text>options += '<option value="@flight.FlightInfoId">@flight.FlightNumber</option>';</text>
+                }
+        }
+        return options;
+    }
+
+    // রুট যোগ করা
+    function AddRoute() {
+        var lastRowIndex = $('#ExTable tbody tr').length;
+        var flightOptions = generateFlightOptions();
+        var newRow = `
+        <tr>
+            <td>
+                <select name="TransitRouteFlights[${lastRowIndex}].FlightInfoId" class="form-control">
+                    <option value="">-- Select Flight --</option>
+                    ${flightOptions}
+                </select>
+            </td>
+            <td><input type="text" name="TransitRouteFlights[${lastRowIndex}].DepartureCity" class="form-control" /></td>
+            <td><input type="text" name="TransitRouteFlights[${lastRowIndex}].ArrivalCity" class="form-control" /></td>
+            <td><input type="number" name="TransitRouteFlights[${lastRowIndex}].FlightDuration" class="form-control" /></td>
+            <td><input type="number" name="TransitRouteFlights[${lastRowIndex}].RouteFare" class="form-control route-fare" oninput="calculateTotalFare()" /></td>
+            <td><button onclick="DeleteItem(this)" class="btn btn-danger" type="button">Remove</button></td>
+        </tr>`;
+        $("#ExTable tbody").append(newRow);
+    }
+
+    function calculateTotalFare() {
+        var total = 0;
+        $(".route-fare").each(function () {
+            var val = parseFloat($(this).val());
+            if (!isNaN(val)) total += val;
+        });
+        $("#FlightFare").val(total.toFixed(2));
+    }
+
+    function DeleteItem(btn) {
+        $(btn).closest('tr').remove();
+        calculateTotalFare();
+    }
+
+    function readUrl(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) { $('#imageFile').attr('src', e.target.result); }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // কনফার্ম বুকিং (সেভ হওয়ার পর পেজ রিফ্রেশ হবে)
+    function CreateReservation() {
+        var form = $("#createForm");
+        $.validator.unobtrusive.parse(form); // ভ্যালিডেশন রি-পার্স
+
+        if (!form.valid()) return false;
+
+        var formData = new FormData(form[0]);
+        $.ajax({
+            url: form.attr("action"),
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (res) {
+                if (res.success) {
+                    alert("Saved Successfully!");
+                    window.location.href = "/FlightReservations/Index";
+                } else {
+                    alert(res.message);
+                }
+            }
+        });
+    }
+</script>

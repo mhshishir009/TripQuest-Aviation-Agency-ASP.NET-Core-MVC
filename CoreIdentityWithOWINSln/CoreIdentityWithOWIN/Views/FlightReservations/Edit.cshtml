@@ -1,0 +1,227 @@
+﻿@model FlightReservationViewModel
+
+@{
+    ViewData["Title"] = "Edit Reservation";
+    Layout = null;
+}
+
+<div class="mt-4">
+    <h1 class="display-6 text-warning">Edit Flight Reservation</h1>
+    <p class="text-muted">Update the details for this booking.</p>
+</div>
+<hr />
+
+<form id="editForm" asp-action="Edit" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="FlightReservationId" />
+    <input type="hidden" name="OldImageUrl" value="@Model.ImageUrl" />
+
+    <div class="row">
+
+        <div class="col-md-6 border-end">
+            <h4 class="mb-3">Passenger Details</h4>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PassengerName" class="form-label fw-bold"></label>
+                <input asp-for="PassengerName" class="form-control" />
+                <span asp-validation-for="PassengerName" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="PassportNumber" class="form-label fw-bold"></label>
+                        <input asp-for="PassportNumber" class="form-control" />
+                        <span asp-validation-for="PassportNumber" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="MobileNo" class="form-label fw-bold"></label>
+                        <input asp-for="MobileNo" class="form-control" />
+                        <span asp-validation-for="MobileNo" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="BookingDate" class="form-label fw-bold"></label>
+                        <input asp-for="BookingDate" type="date" class="form-control" value="@Model.BookingDate.ToString("yyyy-MM-dd")" />
+                        <span asp-validation-for="BookingDate" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="FlightFare" class="form-label fw-bold"></label>
+                        <input asp-for="FlightFare" class="form-control" id="FlightFare" />
+                        <span asp-validation-for="FlightFare" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group form-check mb-3">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsPaid" /> @Html.DisplayNameFor(model => model.IsPaid)
+                </label>
+            </div>
+
+            <div class="row align-items-center mb-4">
+                <div class="col-8">
+                    <label asp-for="ProfileFile" class="form-label fw-bold">Update Image</label>
+                    <input asp-for="ProfileFile" type="file" class="form-control" onchange="readUrl(this)">
+                </div>
+                <div class="col-4 text-center">
+                    <img id="imageFile" src="@Url.Content(Model.ImageUrl ?? "~/Images/NoImage.png")" alt="Preview" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <button type="button" onclick="UpdateReservation()" class="btn btn-warning btn-lg px-5 text-white">Update Changes</button>
+                <button type="button" class="btn btn-outline-secondary btn-lg ms-2" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>Transit Routes</h4>
+                <button onclick="AddRoute()" type="button" class="btn btn-success btn-sm">+ Add Route</button>
+            </div>
+
+            <div id="routesContainer">
+                <table id="ExTable" class="table table-bordered table-sm">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Select Flight</th>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Duration</th>
+                            <th>Fare</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.TransitRouteFlights != null)
+                        {
+                            for (int i = 0; i < Model.TransitRouteFlights.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <select name="TransitRouteFlights[@i].FlightInfoId" class="form-control form-select-sm">
+                                            @foreach (var flight in Model.AvailableFlights)
+                                            {
+                                                bool isSelected = flight.FlightInfoId == Model.TransitRouteFlights[i].FlightInfoId;
+                                                <option value="@flight.FlightInfoId" selected="@(isSelected ? "selected" : null)">@flight.FlightNumber</option>
+                                            }
+                                        </select>
+                                    </td>
+                                    <td><input name="TransitRouteFlights[@i].DepartureCity" value="@Model.TransitRouteFlights[i].DepartureCity" class="form-control form-control-sm" /></td>
+                                    <td><input name="TransitRouteFlights[@i].ArrivalCity" value="@Model.TransitRouteFlights[i].ArrivalCity" class="form-control form-control-sm" /></td>
+                                    <td><input name="TransitRouteFlights[@i].FlightDuration" value="@Model.TransitRouteFlights[i].FlightDuration" type="number" class="form-control form-control-sm" /></td>
+                                    <td><input name="TransitRouteFlights[@i].RouteFare" value="@Model.TransitRouteFlights[i].RouteFare" type="number" step="0.01" class="form-control form-control-sm route-fare" oninput="calculateTotalFare()" /></td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-danger btn-sm" onclick="RemoveRoute(this)">Remove</button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+
+    function generateFlightOptions() {
+        var options = "";
+        @if (Model.AvailableFlights != null)
+        {
+                foreach (var flight in Model.AvailableFlights)
+                {
+                        <text>options += '<option value="@flight.FlightInfoId">@flight.FlightNumber</option>';</text>
+                }
+        }
+        return options;
+    }
+
+    function AddRoute() {
+        var lastRowIndex = $('#ExTable tbody tr').length;
+        var flightOptions = generateFlightOptions();
+        var newRow = `
+        <tr>
+            <td>
+                <select name="TransitRouteFlights[${lastRowIndex}].FlightInfoId" class="form-control form-select-sm">
+                    <option value="">-- Select --</option>
+                    ${flightOptions}
+                </select>
+            </td>
+            <td><input name="TransitRouteFlights[${lastRowIndex}].DepartureCity" class="form-control form-control-sm" /></td>
+            <td><input name="TransitRouteFlights[${lastRowIndex}].ArrivalCity" class="form-control form-control-sm" /></td>
+            <td><input name="TransitRouteFlights[${lastRowIndex}].FlightDuration" type="number" class="form-control form-control-sm" /></td>
+            <td><input name="TransitRouteFlights[${lastRowIndex}].RouteFare" type="number" step="0.01" class="form-control form-control-sm route-fare" oninput="calculateTotalFare()" /></td>
+            <td class="text-center"><button type="button" class="btn btn-danger btn-sm" onclick="RemoveRoute(this)">Remove</button></td>
+        </tr>`;
+        $("#ExTable tbody").append(newRow);
+    }
+
+    function RemoveRoute(btn) {
+        $(btn).closest('tr').remove();
+        calculateTotalFare();
+    }
+
+    function calculateTotalFare() {
+        var total = 0;
+        $(".route-fare").each(function () {
+            var val = parseFloat($(this).val());
+            if (!isNaN(val)) total += val;
+        });
+        $("#FlightFare").val(total.toFixed(2));
+    }
+
+    function readUrl(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) { $('#imageFile').attr('src', e.target.result); }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function UpdateReservation() {
+        var form = $("#editForm");
+
+      
+        $.validator.unobtrusive.parse(form);
+
+        if (!form.valid()) {
+            return false;
+        }
+
+        var formData = new FormData(form[0]);
+
+        $.ajax({
+            url: form.attr("action"),
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (res) {
+                if (res.success) {
+                    alert(res.message || "Updated Successfully!");
+                    $('#spaModal').modal('hide'); 
+                    window.location.href = "/FlightReservations/Index"; 
+                } else {
+                    alert("Error: " + res.message);
+                }
+            },
+            error: function (err) {
+                alert("Something went wrong!");
+            }
+        });
+    }
+</script>

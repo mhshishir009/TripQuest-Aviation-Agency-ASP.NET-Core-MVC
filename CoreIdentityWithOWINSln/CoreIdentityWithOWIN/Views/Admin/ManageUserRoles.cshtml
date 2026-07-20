@@ -1,0 +1,29 @@
+﻿@using CoreIdentityWithOWIN.ViewModels
+@model ManageUserRoleViewModel
+@{
+    ViewData["Title"] = "ManageUserRoles";
+}
+<form asp-action="ManageUserRoles" method="post">
+    <input type="hidden" asp-for="UserId" />
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            User Role Management
+        </div>
+        <div class="card-body">
+            @for (int i = 0; i < Model.Roles.Count; i++)
+            {
+                <div class="form-check m-1">
+                    <input type="hidden" asp-for="@Model.Roles[i].RoleName"/>
+                    <input asp-for="@Model.Roles[i].IsSelected" class="form-check-input"/>
+                    <label class="form-check-label" asp-for="@Model.Roles[i].IsSelected">
+                        @Model.Roles[i].RoleName
+                    </label>
+                </div>
+            }
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success mt-3">Save Change</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Cancel</a>
+</form>
+
+

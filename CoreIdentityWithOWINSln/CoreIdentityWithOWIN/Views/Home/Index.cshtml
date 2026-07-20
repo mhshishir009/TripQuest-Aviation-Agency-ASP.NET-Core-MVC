@@ -1,0 +1,619 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .home-wrapper {
+        padding: 38px 12px 25px;
+    }
+
+    /* =========================
+           HERO SECTION
+        ========================== */
+
+    .hero-section {
+        position: relative;
+        min-height: 570px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 32px;
+        background: linear-gradient( 100deg, rgba(4, 12, 23, 0.98) 5%, rgba(7, 23, 42, 0.92) 52%, rgba(6, 42, 65, 0.82) 100% ), url('/Images/Logo.png') center / cover no-repeat;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: -160px;
+            right: -110px;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            background: radial-gradient( circle, rgba(54, 168, 255, 0.3), transparent 68% );
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: -180px;
+            left: -130px;
+            width: 440px;
+            height: 440px;
+            border-radius: 50%;
+            background: radial-gradient( circle, rgba(0, 214, 180, 0.22), transparent 68% );
+        }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        padding: 70px 65px;
+    }
+
+    .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 22px;
+        padding: 9px 17px;
+        color: #dff9ff;
+        font-size: 0.82rem;
+        font-weight: 650;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        border: 1px solid rgba(54, 168, 255, 0.35);
+        border-radius: 50px;
+        background: rgba(54, 168, 255, 0.09);
+    }
+
+    .hero-label-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #00d6b4;
+        box-shadow: 0 0 12px rgba(0, 214, 180, 0.9);
+    }
+
+    .hero-title {
+        margin-bottom: 22px;
+        color: #ffffff;
+        font-size: clamp(2.5rem, 5vw, 4.7rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -2px;
+    }
+
+    .hero-title-highlight {
+        color: transparent;
+        background: linear-gradient(90deg, #36a8ff, #00d6b4);
+        background-clip: text;
+        -webkit-background-clip: text;
+    }
+
+    .hero-description {
+        max-width: 650px;
+        margin-bottom: 32px;
+        color: #b9c9dc;
+        font-size: 1.08rem;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .hero-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 25px;
+        border-radius: 13px;
+        font-weight: 650;
+        text-decoration: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .primary-hero-button {
+        color: #06121f;
+        border: 1px solid transparent;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+        box-shadow: 0 10px 28px rgba(54, 168, 255, 0.22);
+    }
+
+        .primary-hero-button:hover {
+            color: #06121f;
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(54, 168, 255, 0.32), 0 0 20px rgba(0, 214, 180, 0.22);
+        }
+
+    .secondary-hero-button {
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(8px);
+    }
+
+        .secondary-hero-button:hover {
+            color: #ffffff;
+            border-color: #36a8ff;
+            background: rgba(54, 168, 255, 0.13);
+            transform: translateY(-4px);
+        }
+
+    /* =========================
+           FIRST FEATURE CARDS
+        ========================== */
+
+    .feature-container {
+        margin-top: 34px;
+    }
+
+    .feature-card {
+        height: 100%;
+        padding: 28px;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        background: linear-gradient( 145deg, rgba(19, 42, 68, 0.9), rgba(9, 25, 43, 0.94) );
+        box-shadow: 0 15px 38px rgba(0, 0, 0, 0.24);
+        transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-9px);
+            border-color: rgba(0, 214, 180, 0.5);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34), 0 0 25px rgba(54, 168, 255, 0.1);
+        }
+
+    .feature-number {
+        width: 54px;
+        height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 19px;
+        color: #06121f;
+        font-weight: 800;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+        box-shadow: 0 8px 22px rgba(0, 214, 180, 0.17);
+    }
+
+    .feature-card h3 {
+        margin-bottom: 12px;
+        font-size: 1.24rem;
+        font-weight: 720;
+    }
+
+    .feature-card p {
+        margin: 0;
+        color: #aebed2;
+        line-height: 1.7;
+    }
+
+    /* =========================
+           PROJECT OVERVIEW
+        ========================== */
+
+    .project-overview-section {
+        margin-top: 42px;
+        padding: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 26px;
+        background: linear-gradient( 145deg, rgba(15, 36, 59, 0.94), rgba(8, 23, 40, 0.97) );
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding: 8px 15px;
+        color: #dff9ff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        border: 1px solid rgba(54, 168, 255, 0.3);
+        border-radius: 50px;
+        background: rgba(54, 168, 255, 0.08);
+    }
+
+    .section-label-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #00d6b4;
+        box-shadow: 0 0 12px rgba(0, 214, 180, 0.8);
+    }
+
+    .project-section-title {
+        margin-bottom: 15px;
+        color: #ffffff;
+        font-size: 2rem;
+        font-weight: 750;
+    }
+
+    .project-section-description {
+        max-width: 850px;
+        margin-bottom: 28px;
+        color: #aebed2;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    /* =========================
+           TECHNOLOGY BADGES
+        ========================== */
+
+    .technology-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 34px;
+    }
+
+    .technology-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 16px;
+        color: #eaf7ff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid rgba(54, 168, 255, 0.25);
+        border-radius: 50px;
+        background: rgba(54, 168, 255, 0.07);
+        transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .technology-badge:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 214, 180, 0.6);
+            background: rgba(0, 214, 180, 0.1);
+            box-shadow: 0 10px 24px rgba(0, 214, 180, 0.1);
+        }
+
+    /* =========================
+           PROJECT FEATURE CARDS
+        ========================== */
+
+    .project-feature-card {
+        height: 100%;
+        padding: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 20px;
+        background: rgba(8, 27, 47, 0.86);
+        transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+        .project-feature-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(54, 168, 255, 0.5);
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.25);
+        }
+
+    .project-feature-icon {
+        width: 50px;
+        height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 17px;
+        color: #06121f;
+        font-size: 1rem;
+        font-weight: 800;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+    }
+
+    .project-feature-card h4 {
+        margin-bottom: 11px;
+        color: #ffffff;
+        font-size: 1.08rem;
+        font-weight: 700;
+    }
+
+    .project-feature-card p {
+        margin: 0;
+        color: #aebed2;
+        line-height: 1.7;
+    }
+
+    /* =========================
+           PROJECT ACTION BOX
+        ========================== */
+
+    .project-action-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 34px;
+        padding: 25px 28px;
+        border: 1px solid rgba(0, 214, 180, 0.18);
+        border-radius: 20px;
+        background: linear-gradient( 135deg, rgba(54, 168, 255, 0.1), rgba(0, 214, 180, 0.08) );
+    }
+
+    .project-action-content h4 {
+        margin-bottom: 8px;
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+    .project-action-content p {
+        margin: 0;
+        color: #aebed2;
+    }
+
+    .project-action-button {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 22px;
+        color: #06121f;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+        box-shadow: 0 10px 25px rgba(54, 168, 255, 0.18);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .project-action-button:hover {
+            color: #06121f;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 32px rgba(54, 168, 255, 0.3), 0 0 18px rgba(0, 214, 180, 0.2);
+        }
+
+    /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+    @@media (max-width: 767.98px) {
+        .home-wrapper {
+            padding-top: 22px;
+        }
+
+        .hero-section {
+            min-height: auto;
+            border-radius: 24px;
+        }
+
+        .hero-content {
+            padding: 65px 25px;
+            text-align: center;
+        }
+
+        .hero-title {
+            letter-spacing: -1px;
+        }
+
+        .hero-actions {
+            justify-content: center;
+        }
+
+        .hero-button {
+            width: 100%;
+        }
+
+        .project-overview-section {
+            padding: 28px 20px;
+        }
+
+        .project-action-box {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .project-action-button {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="container home-wrapper">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <span class="hero-label-dot"></span>
+                Modern Aviation Management
+            </div>
+
+            <h1 class="hero-title">
+                Your Journey Starts with
+                <span class="hero-title-highlight">
+                    TripQuest
+                </span>
+            </h1>
+
+            <p class="hero-description">
+                A modern aviation reservation platform designed to make
+                route management, passenger reservations and airline
+                operations more organized, secure and efficient.
+            </p>
+
+            <div class="hero-actions">
+                <a asp-controller="FlightReservations"
+                   asp-action="Index"
+                   class="hero-button primary-hero-button">
+                    Explore Reservations
+                </a>
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="hero-button secondary-hero-button">
+                    Create Account
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FIRST FEATURE SECTION -->
+    <section class="feature-container">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <article class="feature-card">
+                    <div class="feature-number">01</div>
+
+                    <h3>Easy Reservations</h3>
+
+                    <p>
+                        Create, review and manage passenger reservations
+                        through a clean and structured workflow.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="feature-card">
+                    <div class="feature-number">02</div>
+
+                    <h3>Secure User Access</h3>
+
+                    <p>
+                        Identity-based authentication provides secure
+                        registration, login and role-based access.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="feature-card">
+                    <div class="feature-number">03</div>
+
+                    <h3>Efficient Management</h3>
+
+                    <p>
+                        Keep aviation information organized through a
+                        responsive and user-friendly application.
+                    </p>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECT OVERVIEW SECTION -->
+    <section class="project-overview-section">
+
+        <div class="section-label">
+            <span class="section-label-dot"></span>
+            About the Project
+        </div>
+
+        <h2 class="project-section-title">
+            Built for Modern Aviation Operations
+        </h2>
+
+        <p class="project-section-description">
+            TripQuest Aviation Agency is a secure and responsive flight
+            reservation management application developed using ASP.NET Core.
+            The project combines user authentication, role management,
+            reservation processing and structured database operations
+            within one organized system.
+        </p>
+
+        <!-- TECHNOLOGY BADGES -->
+        <div class="technology-list">
+            <span class="technology-badge">ASP.NET Core MVC</span>
+            <span class="technology-badge">C#</span>
+            <span class="technology-badge">Entity Framework Core</span>
+            <span class="technology-badge">Microsoft SQL Server</span>
+            <span class="technology-badge">ASP.NET Core Identity</span>
+            <span class="technology-badge">Repository Pattern</span>
+            <span class="technology-badge">Bootstrap</span>
+            <span class="technology-badge">Responsive Design</span>
+        </div>
+
+        <!-- PROJECT FEATURE CARDS -->
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <article class="project-feature-card">
+                    <div class="project-feature-icon">01</div>
+
+                    <h4>Reservation CRUD</h4>
+
+                    <p>
+                        Create, view, update and manage flight reservation
+                        information through a structured workflow.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <article class="project-feature-card">
+                    <div class="project-feature-icon">02</div>
+
+                    <h4>User Authentication</h4>
+
+                    <p>
+                        Secure registration, login and logout functionality
+                        using ASP.NET Core Identity.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <article class="project-feature-card">
+                    <div class="project-feature-icon">03</div>
+
+                    <h4>Role Management</h4>
+
+                    <p>
+                        Manage user roles and provide controlled access
+                        to administrative application features.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <article class="project-feature-card">
+                    <div class="project-feature-icon">04</div>
+
+                    <h4>Database Integration</h4>
+
+                    <p>
+                        Store and manage application data using Entity
+                        Framework Core and Microsoft SQL Server.
+                    </p>
+                </article>
+            </div>
+
+        </div>
+
+        <!-- PROJECT BUTTON SECTION -->
+        <div class="project-action-box">
+
+            <div class="project-action-content">
+                <h4>Explore the Reservation Module</h4>
+
+                <p>
+                    View the core flight reservation workflow of the
+                    TripQuest application.
+                </p>
+            </div>
+
+            <a asp-controller="FlightReservations"
+               asp-action="Index"
+               class="project-action-button">
+                View Reservations
+            </a>
+
+        </div>
+
+    </section>
+
+</div>

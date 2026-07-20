@@ -1,0 +1,17 @@
+wwwroot\bootstrap\css\bootstrap.min.css
+wwwroot\bootstrap\js\bootstrap.min.js
+wwwroot\bootstrap\js\site.js
+wwwroot\Images\24428990-bc3e-4670-a09a-6defdcb4f327_NoImage.jpg
+wwwroot\Images\91b477ad-624a-488d-aac5-25d5a761e5ce_24428990-bc3e-4670-a09a-6defdcb4f327_NoImage.jpg
+wwwroot\Images\af01c04d-1aa1-47b7-afd1-fb30f3fa5950_cc9e46f7-cccc-4e81-aa0e-4fca4f1730e3_images1.jpg
+wwwroot\Images\af2b64c0-7977-4e9c-8f43-67c9f785451f_images5.jpg
+wwwroot\Images\ca792460-a045-4cfe-9f01-7b5dc1d1a6ae_efa82cff-78a0-4a4a-9027-6eefaae520fe_af2b64c0-7977-4e9c-8f43-67c9f785451f_images5.jpg
+wwwroot\Images\cc9e46f7-cccc-4e81-aa0e-4fca4f1730e3_images1.jpg
+wwwroot\Images\dbc0a1c6-0600-40f7-a384-5802297723a1_images.png
+wwwroot\Images\efa82cff-78a0-4a4a-9027-6eefaae520fe_af2b64c0-7977-4e9c-8f43-67c9f785451f_images5.jpg
+wwwroot\Images\Logo.png
+wwwroot\Images\NoImage.png
+wwwroot\jquery-validate\jquery.validate.min.js
+wwwroot\jquery-validation-unobtrusive\jquery.validate.unobtrusive.js
+wwwroot\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
+wwwroot\jquery\jquery.min.js

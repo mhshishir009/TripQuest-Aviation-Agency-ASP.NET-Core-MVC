@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - TripQuest Aviation Agency</title>
+
+    <link href="~/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary-color: #36a8ff;
+            --secondary-color: #00d6b4;
+            --dark-color: #06111f;
+            --dark-light-color: #0c1b2d;
+            --text-color: #f4f8ff;
+            --muted-color: #aebed2;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background: radial-gradient(circle at top left, rgba(54, 168, 255, 0.14), transparent 32%), radial-gradient(circle at bottom right, rgba(0, 214, 180, 0.12), transparent 28%), linear-gradient(135deg, #050b14 0%, #081525 45%, #0b1d31 100%);
+            background-attachment: fixed;
+        }
+
+        .main-navbar {
+            background: rgba(5, 13, 24, 0.96);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            padding: 12px 0;
+            backdrop-filter: blur(14px);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff !important;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            width: 48px;
+            height: 48px;
+            padding: 4px;
+            object-fit: contain;
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(54, 168, 255, 0.28);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .navbar-brand:hover .navbar-logo {
+            transform: rotate(-5deg) scale(1.06);
+            box-shadow: 0 8px 25px rgba(0, 214, 180, 0.34);
+        }
+
+        .brand-content {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-title {
+            font-size: 1.12rem;
+            font-weight: 750;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-subtitle {
+            margin-top: 4px;
+            color: var(--secondary-color);
+            font-size: 0.68rem;
+            font-weight: 650;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+
+        .main-navbar .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: none;
+        }
+
+        .main-navbar .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        .main-nav-link {
+            position: relative;
+            margin: 0 4px;
+            padding: 10px 15px !important;
+            color: #dce9f8 !important;
+            font-weight: 550;
+            border-radius: 10px;
+            transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+        }
+
+            .main-nav-link::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: 4px;
+                width: 0;
+                height: 2px;
+                border-radius: 50px;
+                background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+                transform: translateX(-50%);
+                transition: width 0.3s ease;
+            }
+
+            .main-nav-link:hover {
+                color: #ffffff !important;
+                background: rgba(54, 168, 255, 0.09);
+                transform: translateY(-2px);
+            }
+
+                .main-nav-link:hover::after {
+                    width: 55%;
+                }
+
+        .page-wrapper {
+            flex: 1;
+            width: 100%;
+        }
+
+        .site-footer {
+            margin-top: 45px;
+            padding: 22px 0;
+            color: #9eb0c7;
+            background: rgba(4, 11, 20, 0.94);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+
+        .developer-name {
+            color: var(--secondary-color);
+            font-weight: 650;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+            .developer-name:hover {
+                color: #ffffff;
+                text-shadow: 0 0 14px rgba(0, 214, 180, 0.8);
+            }
+
+        .table {
+            color: #212529;
+        }
+
+        @@media (max-width: 991.98px) {
+            .navbar-collapse {
+                margin-top: 15px;
+                padding: 16px;
+                border-radius: 15px;
+                background: rgba(13, 27, 45, 0.96);
+            }
+
+            .main-nav-link {
+                margin: 3px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg main-navbar">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/Images/Logo.png" alt="TripQuest Logo" class="navbar-logo" />
+
+                    <span class="brand-content">
+                        <span class="brand-title">TripQuest Aviation Agency</span>
+                        <span class="brand-subtitle">Explore Beyond Horizons</span>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#tripQuestNavbar"
+                        aria-controls="tripQuestNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="tripQuestNavbar">
+                    <ul class="navbar-nav me-auto ms-lg-4">
+                        <li class="nav-item">
+                            <a class="nav-link main-nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+                    </ul>
+
+                    <partial name="_PartialLogin" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-wrapper">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 TripQuest Aviation Agency</span>
+            <span class="mx-2">|</span>
+            <span>
+                Developed by
+                <span class="developer-name">Mahedee Hasan Shishir</span>
+            </span>
+        </div>
+    </footer>
+
+    <script src="~/jquery/jquery.min.js"></script>
+    <script src="~/bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>

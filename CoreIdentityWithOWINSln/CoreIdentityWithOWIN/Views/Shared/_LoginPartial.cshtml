@@ -1,0 +1,149 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<style>
+    .auth-navigation {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .auth-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 92px;
+        padding: 10px 18px !important;
+        border-radius: 12px;
+        font-size: 0.92rem;
+        font-weight: 650;
+        text-decoration: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .register-btn {
+        color: #06121f !important;
+        border: 1px solid transparent;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+        box-shadow: 0 7px 18px rgba(0, 214, 180, 0.2);
+    }
+
+        .register-btn:hover {
+            color: #06121f !important;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(54, 168, 255, 0.32), 0 0 18px rgba(0, 214, 180, 0.28);
+        }
+
+    .login-btn {
+        color: #ffffff !important;
+        border: 1px solid rgba(54, 168, 255, 0.65);
+        background: rgba(54, 168, 255, 0.08);
+    }
+
+        .login-btn:hover {
+            color: #ffffff !important;
+            background: rgba(54, 168, 255, 0.22);
+            border-color: #00d6b4;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(54, 168, 255, 0.2);
+        }
+
+    .welcome-user {
+        color: #d8e9fb !important;
+        font-weight: 550;
+        padding: 9px 12px !important;
+    }
+
+    .admin-btn {
+        color: #07111f !important;
+        border-radius: 12px;
+        font-weight: 650;
+        background: linear-gradient(135deg, #ffd166, #ff9f1c);
+    }
+
+        .admin-btn:hover {
+            color: #07111f !important;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(255, 159, 28, 0.25);
+        }
+
+    .logout-btn {
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 99, 132, 0.65) !important;
+        border-radius: 12px !important;
+        background: rgba(255, 99, 132, 0.08) !important;
+    }
+
+        .logout-btn:hover {
+            color: #ffffff !important;
+            background: rgba(255, 99, 132, 0.22) !important;
+            transform: translateY(-3px);
+        }
+
+    @@media (max-width: 991.98px) {
+        .auth-navigation {
+            align-items: stretch;
+            flex-direction: column;
+            margin-top: 12px;
+        }
+
+        .auth-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<ul class="navbar-nav auth-navigation">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <span class="nav-link welcome-user">
+                Hello, @User.Identity?.Name
+            </span>
+        </li>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <li class="nav-item">
+                <a class="nav-link auth-btn admin-btn"
+                   asp-controller="Admin"
+                   asp-action="Index">
+                    Admin
+                </a>
+            </li>
+        }
+
+        <li class="nav-item">
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  method="post"
+                  class="m-0">
+
+                <button type="submit"
+                        class="nav-link auth-btn logout-btn">
+                    Logout
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link auth-btn register-btn"
+               asp-controller="Account"
+               asp-action="Register">
+                Register
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link auth-btn login-btn"
+               asp-controller="Account"
+               asp-action="Login">
+                Login
+            </a>
+        </li>
+    }
+</ul>

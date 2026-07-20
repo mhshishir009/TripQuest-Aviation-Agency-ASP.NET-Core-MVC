@@ -1,0 +1,1090 @@
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model IPagedList<FlightReservation>
+
+@{
+    ViewData["Title"] = "TripQuest Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .dashboard-page {
+        min-height: calc(100vh - 150px);
+        padding: 36px 0 55px;
+        color: #f4f8ff;
+        background: radial-gradient(circle at top left, rgba(54, 168, 255, 0.10), transparent 28%), radial-gradient(circle at bottom right, rgba(0, 214, 180, 0.08), transparent 25%);
+    }
+
+    /* =========================
+           DASHBOARD HEADING
+        ========================== */
+
+    .dashboard-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+    .dashboard-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 12px;
+        padding: 8px 15px;
+        color: #dff9ff;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        border: 1px solid rgba(54, 168, 255, 0.3);
+        border-radius: 50px;
+        background: rgba(54, 168, 255, 0.08);
+    }
+
+    .dashboard-label-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #00d6b4;
+        box-shadow: 0 0 12px rgba(0, 214, 180, 0.85);
+    }
+
+    .dashboard-title {
+        margin: 0 0 8px;
+        color: #ffffff;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+        .dashboard-title span {
+            color: transparent;
+            background: linear-gradient(90deg, #36a8ff, #00d6b4);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+    .dashboard-subtitle {
+        margin: 0;
+        color: #a9bed4;
+        line-height: 1.7;
+    }
+
+    .dashboard-date {
+        flex-shrink: 0;
+        padding: 12px 17px;
+        color: #d6e5f4;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 13px;
+        background: rgba(11, 30, 51, 0.82);
+    }
+
+    /* =========================
+           SUMMARY CARDS
+        ========================== */
+
+    .summary-card {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        padding: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        background: linear-gradient( 145deg, rgba(17, 40, 65, 0.94), rgba(8, 24, 42, 0.97) );
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.24);
+        transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+        .summary-card::after {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -45px;
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: radial-gradient( circle, rgba(54, 168, 255, 0.22), transparent 68% );
+        }
+
+        .summary-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 214, 180, 0.42);
+            box-shadow: 0 24px 46px rgba(0, 0, 0, 0.32), 0 0 22px rgba(54, 168, 255, 0.08);
+        }
+
+    .summary-card-header {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+    }
+
+    .summary-card-label {
+        color: #b7c9dc;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .summary-icon {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #06121f;
+        font-size: 0.78rem;
+        font-weight: 800;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+        box-shadow: 0 8px 20px rgba(0, 214, 180, 0.15);
+    }
+
+    .summary-value {
+        position: relative;
+        z-index: 2;
+        margin: 0;
+        color: #ffffff;
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    .summary-note {
+        position: relative;
+        z-index: 2;
+        margin-top: 8px;
+        color: #91a7be;
+        font-size: 0.82rem;
+    }
+
+    /* =========================
+           DASHBOARD PANELS
+        ========================== */
+
+    .dashboard-panel {
+        overflow: hidden;
+        margin-top: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        background: linear-gradient( 145deg, rgba(15, 36, 59, 0.95), rgba(7, 22, 39, 0.98) );
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
+    }
+
+    .dashboard-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 22px 25px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(4, 15, 28, 0.38);
+    }
+
+    .panel-title-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .panel-icon {
+        width: 45px;
+        height: 45px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #06121f;
+        font-size: 0.82rem;
+        font-weight: 800;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+    }
+
+    .panel-title {
+        margin: 0 0 4px;
+        color: #ffffff;
+        font-size: 1.18rem;
+        font-weight: 750;
+    }
+
+    .panel-subtitle {
+        margin: 0;
+        color: #9bb0c6;
+        font-size: 0.84rem;
+    }
+
+    .dashboard-panel-body {
+        padding: 24px;
+    }
+
+    /* =========================
+           BUTTONS
+        ========================== */
+
+    .new-booking-button,
+    .search-button,
+    .clear-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 45px;
+        padding: 10px 19px;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 12px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .new-booking-button,
+    .search-button {
+        color: #06121f;
+        border: none;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+        box-shadow: 0 10px 25px rgba(54, 168, 255, 0.17);
+    }
+
+        .new-booking-button:hover,
+        .search-button:hover {
+            color: #06121f;
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(54, 168, 255, 0.30), 0 0 18px rgba(0, 214, 180, 0.18);
+        }
+
+    .clear-button {
+        width: 100%;
+        color: #ffbdc8;
+        border: 1px solid rgba(255, 99, 132, 0.42);
+        background: rgba(255, 99, 132, 0.07);
+    }
+
+        .clear-button:hover {
+            color: #ffffff;
+            border-color: #ff6384;
+            background: rgba(255, 99, 132, 0.18);
+            transform: translateY(-3px);
+        }
+
+    /* =========================
+           FILTER CONTROLS
+        ========================== */
+
+    .dashboard-control {
+        min-height: 47px;
+        color: #edf6ff !important;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 12px;
+        outline: none;
+        background-color: rgba(4, 17, 31, 0.86) !important;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+        .dashboard-control:hover {
+            border-color: rgba(54, 168, 255, 0.55);
+        }
+
+        .dashboard-control:focus {
+            color: #ffffff !important;
+            border-color: #00d6b4;
+            background-color: rgba(5, 22, 39, 0.98) !important;
+            box-shadow: 0 0 0 4px rgba(0, 214, 180, 0.09);
+        }
+
+        .dashboard-control option {
+            color: #ffffff;
+            background: #0b1d31;
+        }
+
+        .dashboard-control::placeholder {
+            color: #8fa5bc;
+        }
+
+    /* =========================
+           RESERVATION TABLE
+        ========================== */
+
+    .reservation-table-wrapper {
+        overflow: hidden;
+        margin-top: 28px;
+        border: 1px solid rgba(54, 168, 255, 0.22);
+        border-radius: 22px;
+        background: #091c30;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+    }
+
+    .reservation-table {
+        width: 100%;
+        margin: 0 !important;
+        color: #dce9f7 !important;
+        background-color: #091c30 !important;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .reservation-table > :not(caption) > * > * {
+            color: #dce9f7 !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .reservation-table thead {
+            background: linear-gradient( 90deg, #123b60, #0b2946 ) !important;
+        }
+
+            .reservation-table thead tr {
+                background: transparent !important;
+            }
+
+            .reservation-table thead th {
+                padding: 18px 16px;
+                color: #ffffff !important;
+                font-size: 0.8rem;
+                font-weight: 750;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+                border-top: none !important;
+                border-bottom: 1px solid rgba(54, 168, 255, 0.25) !important;
+                white-space: nowrap;
+                background: transparent !important;
+            }
+
+                .reservation-table thead th a {
+                    color: #ffffff !important;
+                    font-weight: 750;
+                    text-decoration: none;
+                    transition: color 0.3s ease;
+                }
+
+                    .reservation-table thead th a:hover {
+                        color: #00d6b4 !important;
+                    }
+
+        .reservation-table tbody {
+            background-color: #091c30 !important;
+        }
+
+            .reservation-table tbody tr {
+                color: #dce9f7 !important;
+                background-color: #0d263f !important;
+                transition: background 0.3s ease, box-shadow 0.3s ease;
+            }
+
+                .reservation-table tbody tr:nth-child(even) {
+                    background-color: #0a2138 !important;
+                }
+
+                .reservation-table tbody tr:hover {
+                    background-color: #153b5d !important;
+                    box-shadow: inset 4px 0 0 #00d6b4;
+                }
+
+            .reservation-table tbody td {
+                padding: 16px;
+                color: #d2e1f0 !important;
+                border-top: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+                vertical-align: middle;
+                background-color: transparent !important;
+            }
+
+    .passenger-photo {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        object-fit: cover;
+        border: 2px solid rgba(54, 168, 255, 0.55);
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow: 0 7px 18px rgba(0, 0, 0, 0.35), 0 0 12px rgba(54, 168, 255, 0.16);
+    }
+
+    .passenger-name {
+        color: #ffffff !important;
+        font-weight: 750;
+    }
+
+    .passenger-passport {
+        margin-top: 4px;
+        color: #a9bed4 !important;
+        font-size: 0.8rem;
+    }
+
+    .mobile-text,
+    .date-text {
+        color: #d8e6f4 !important;
+        font-weight: 500;
+    }
+
+    .fare-text {
+        color: #39d4ff !important;
+        font-weight: 800;
+    }
+
+    .route-item {
+        margin-bottom: 5px;
+        color: #c3d4e5 !important;
+        font-size: 0.86rem;
+        white-space: nowrap;
+    }
+
+    .route-arrow {
+        margin: 0 6px;
+        color: #00d6b4 !important;
+        font-weight: 800;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 74px;
+        padding: 7px 12px;
+        font-size: 0.78rem;
+        font-weight: 750;
+        border-radius: 50px;
+    }
+
+    .paid-badge {
+        color: #62f0cb !important;
+        border: 1px solid rgba(0, 214, 180, 0.5);
+        background: rgba(0, 214, 180, 0.14);
+    }
+
+    .unpaid-badge {
+        color: #ff9db0 !important;
+        border: 1px solid rgba(255, 99, 132, 0.5);
+        background: rgba(255, 99, 132, 0.13);
+    }
+
+    .action-buttons {
+        display: inline-flex;
+        gap: 8px;
+    }
+
+    .edit-action,
+    .delete-action {
+        min-width: 58px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 13px;
+        font-size: 0.8rem;
+        font-weight: 750;
+        border-radius: 11px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .edit-action {
+        color: #04111e !important;
+        border: none;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+    }
+
+        .edit-action:hover {
+            color: #04111e !important;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(54, 168, 255, 0.3), 0 0 13px rgba(0, 214, 180, 0.15);
+        }
+
+    .delete-action {
+        color: #ff9bae !important;
+        border: 1px solid rgba(255, 99, 132, 0.48);
+        background: rgba(255, 99, 132, 0.10);
+    }
+
+        .delete-action:hover {
+            color: #ffffff !important;
+            border-color: #ff6384;
+            background: rgba(255, 99, 132, 0.26);
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(255, 99, 132, 0.15);
+        }
+
+    .empty-reservation {
+        padding: 55px 20px !important;
+        color: #a9bed4 !important;
+        text-align: center;
+        background-color: #0a2138 !important;
+    }
+
+    /* =========================
+           PAGINATION
+        ========================== */
+
+    .dashboard-pagination {
+        padding: 19px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(4, 15, 28, 0.72);
+    }
+
+        .dashboard-pagination .page-link {
+            min-width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #d6e7f7;
+            border: 1px solid rgba(255, 255, 255, 0.11) !important;
+            border-radius: 11px !important;
+            background: rgba(16, 40, 65, 0.95);
+            transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+        }
+
+            .dashboard-pagination .page-link:hover {
+                color: #06121f;
+                background: linear-gradient(135deg, #36a8ff, #00d6b4);
+                transform: translateY(-3px);
+            }
+
+        .dashboard-pagination .active .page-link {
+            color: #06121f;
+            border-color: transparent !important;
+            background: linear-gradient(135deg, #36a8ff, #00d6b4);
+        }
+
+        .dashboard-pagination .disabled .page-link {
+            color: #6f849c;
+            background: rgba(10, 27, 46, 0.8);
+        }
+
+    /* =========================
+           MODAL
+        ========================== */
+
+    .tripquest-modal {
+        color: #eaf4ff;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 20px;
+        background: linear-gradient( 145deg, rgba(16, 38, 62, 0.99), rgba(7, 22, 39, 0.99) );
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.50);
+    }
+
+    .tripquest-modal-header {
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(4, 15, 28, 0.50);
+    }
+
+    .tripquest-modal-body {
+        color: #d9e7f5;
+    }
+
+    @@media (max-width: 991.98px) {
+        .dashboard-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .dashboard-panel-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .new-booking-button {
+            width: 100%;
+        }
+    }
+
+    @@media (max-width: 767.98px) {
+        .dashboard-page {
+            padding-top: 24px;
+        }
+
+        .dashboard-panel-body {
+            padding: 18px;
+        }
+
+        .dashboard-title {
+            font-size: 2.1rem;
+        }
+
+        .dashboard-date {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<section class="dashboard-page">
+    <div class="container-fluid px-3 px-lg-4">
+
+        <!-- DASHBOARD HEADING -->
+        <div class="dashboard-heading">
+            <div>
+                <div class="dashboard-label">
+                    <span class="dashboard-label-dot"></span>
+                    Reservation Control Center
+                </div>
+
+                <h1 class="dashboard-title">
+                    TripQuest <span>Dashboard</span>
+                </h1>
+
+                <p class="dashboard-subtitle">
+                    Review airline performance, manage passenger reservations
+                    and monitor the aviation workflow from one secure dashboard.
+                </p>
+            </div>
+
+            <div class="dashboard-date">
+                Aviation Operations Dashboard
+            </div>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="row g-4">
+            <div class="col-sm-6 col-xl-3">
+                <article class="summary-card">
+                    <div class="summary-card-header">
+                        <span class="summary-card-label">Total Bookings</span>
+                        <span class="summary-icon">01</span>
+                    </div>
+
+                    <h2 class="summary-value">@Model.TotalItemCount</h2>
+                    <div class="summary-note">Reservation records</div>
+                </article>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <article class="summary-card">
+                    <div class="summary-card-header">
+                        <span class="summary-card-label">Average Revenue</span>
+                        <span class="summary-icon">02</span>
+                    </div>
+
+                    <h2 class="summary-value">
+                        $@(Model.Any()
+                                                ? Math.Round(Model.Average(x => (double)x.FlightFare), 2)
+                                                : 0)
+                    </h2>
+
+                    <div class="summary-note">Average ticket value</div>
+                </article>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <article class="summary-card">
+                    <div class="summary-card-header">
+                        <span class="summary-card-label">Active Routes</span>
+                        <span class="summary-icon">03</span>
+                    </div>
+
+                    <h2 class="summary-value">
+                        @Model.Sum(x => x.TransitRouteFlights?.Count ?? 0)
+                    </h2>
+
+                    <div class="summary-note">Connected transit routes</div>
+                </article>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <article class="summary-card">
+                    <div class="summary-card-header">
+                        <span class="summary-card-label">Hub Capacity</span>
+                        <span class="summary-icon">04</span>
+                    </div>
+
+                    <h2 class="summary-value">100%</h2>
+                    <div class="summary-note">System currently operational</div>
+                </article>
+            </div>
+        </div>
+
+        <!-- AIRLINE SUMMARY -->
+        <section class="dashboard-panel">
+            <header class="dashboard-panel-header">
+                <div class="panel-title-wrapper">
+                    <span class="panel-icon">AS</span>
+
+                    <div>
+                        <h2 class="panel-title">Airline Summary Analysis</h2>
+
+                        <p class="panel-subtitle">
+                            Booking volume and revenue collection by airline
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-panel-body">
+                @await Component.InvokeAsync("AirlineSummary")
+            </div>
+        </section>
+
+        <!-- OPERATIONS CENTER -->
+        <section class="dashboard-panel">
+            <header class="dashboard-panel-header">
+                <div class="panel-title-wrapper">
+                    <span class="panel-icon">OC</span>
+
+                    <div>
+                        <h2 class="panel-title">Operations Center</h2>
+
+                        <p class="panel-subtitle">
+                            Filter reservations or create a new booking
+                        </p>
+                    </div>
+                </div>
+
+                <button type="button"
+                        onclick="openSpaModal('@Url.Action("Create")', 'New Flight Reservation')"
+                        class="new-booking-button">
+                    + New Booking
+                </button>
+            </header>
+
+            <div class="dashboard-panel-body">
+                <form asp-action="Index"
+                      method="get"
+                      class="row g-3 align-items-center">
+
+                    <div class="col-md-3">
+                        <select name="isPaid"
+                                class="form-select dashboard-control"
+                                onchange="this.form.submit()">
+
+                            <option value="">All Payment Status</option>
+
+                            <option value="true"
+                                    selected="@(ViewBag.CurrentFilter == true)">
+                                Paid
+                            </option>
+
+                            <option value="false"
+                                    selected="@(ViewBag.CurrentFilter == false)">
+                                Unpaid
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text"
+                                   name="searchTerm"
+                                   class="form-control dashboard-control"
+                                   placeholder="Search by airline name..."
+                                   value="@ViewBag.SearchTerm" />
+
+                            <button type="submit"
+                                    class="search-button">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="hidden"
+                               name="sortOrder"
+                               value="@ViewBag.CurrentSort" />
+
+                        <a asp-action="Index"
+                           class="clear-button">
+                            Clear Filters
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- RESERVATION TABLE -->
+        <section class="reservation-table-wrapper">
+            <div class="table-responsive">
+                <table class="table reservation-table align-middle">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">
+                                <a asp-action="Index"
+                                   asp-route-sortOrder="@ViewBag.NameSortParm"
+                                   asp-route-searchTerm="@ViewBag.SearchTerm"
+                                   asp-route-isPaid="@ViewBag.CurrentFilter">
+                                    Passenger
+                                </a>
+                            </th>
+
+                            <th>Mobile Number</th>
+                            <th>Booking Date</th>
+
+                            <th>
+                                <a asp-action="Index"
+                                   asp-route-sortOrder="@ViewBag.FareSortParm"
+                                   asp-route-searchTerm="@ViewBag.SearchTerm"
+                                   asp-route-isPaid="@ViewBag.CurrentFilter">
+                                    Flight Fare
+                                </a>
+                            </th>
+
+                            <th>Status</th>
+                            <th>Transit Routes</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="@(string.IsNullOrEmpty(item.ImageUrl)
+                                                                                                 ? Url.Content("~/Images/NoImage.png")
+                                                                                                 : Url.Content(item.ImageUrl))"
+                                         alt="@item.PassengerName"
+                                         class="passenger-photo" />
+
+                                            <div>
+                                                <div class="passenger-name">
+                                                    @item.PassengerName
+                                                </div>
+
+                                                <div class="passenger-passport">
+                                                    Passport: @item.PassportNumber
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="mobile-text">
+                                            @item.MobileNo
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="date-text">
+                                            @item.BookingDate.ToString("dd MMM, yyyy")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="fare-text">
+                                            $@item.FlightFare
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                @if (item.IsPaid)
+                                        {
+                                            <span class="status-badge paid-badge">
+                                                Paid
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge unpaid-badge">
+                                                Unpaid
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (item.TransitRouteFlights != null &&
+                                                                        item.TransitRouteFlights.Any())
+                                        {
+                                            foreach (var route in item.TransitRouteFlights)
+                                            {
+                                                <div class="route-item">
+                                                    @route.DepartureCity
+                                                    <span class="route-arrow">→</span>
+                                                    @route.ArrivalCity
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="route-item">
+                                                No transit route
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end pe-4">
+                                        <div class="action-buttons">
+                                            <button type="button"
+                                                    onclick="openSpaModal('@Url.Action("Edit", new { id = item.FlightReservationId })', 'Edit Reservation')"
+                                                    class="edit-action"
+                                                    title="Edit reservation">
+                                                Edit
+                                            </button>
+
+                                            <form asp-action="Delete"
+                                                  asp-route-id="@item.FlightReservationId"
+                                                  method="post"
+                                                  onsubmit="return deleteSpa(event, this);"
+                                                  class="m-0">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="delete-action"
+                                                        title="Delete reservation">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="empty-reservation">
+                                    No reservation records were found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-pagination">
+                <div class="d-flex justify-content-center">
+                    @Html.PagedListPager(
+                    Model,
+                    page => Url.Action(
+                                        "Index",
+                                        new
+                                        {
+                                            page,
+                                            searchTerm = ViewBag.SearchTerm,
+                                            sortOrder = ViewBag.CurrentSort,
+                                            isPaid = ViewBag.CurrentFilter
+                                        }),
+                                        new PagedListRenderOptions
+                                        {
+                                            LiElementClasses = new[] { "page-item mx-1" },
+                                            PageClasses = new[] { "page-link" },
+                                            UlElementClasses = new[]
+                                        {
+                                        "pagination",
+                                        "pagination-sm",
+                                        "mb-0"
+                                        }
+                                        })
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+
+<!-- CREATE / EDIT MODAL -->
+<div class="modal fade"
+     id="spaModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content tripquest-modal">
+
+            <div class="modal-header tripquest-modal-header">
+                <h5 class="modal-title" id="modalTitle">
+                    Loading...
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body tripquest-modal-body p-4"
+                 id="modalBody">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openSpaModal(url, title) {
+            $("#modalTitle").text(title);
+
+            $("#modalBody").html(
+                '<div class="text-center py-5">' +
+                '<div class="spinner-border text-info"></div>' +
+                '<p class="mt-3 text-light">Fetching reservation data...</p>' +
+                '</div>'
+            );
+
+            $("#spaModal").modal("show");
+
+            $.get(url, function (data) {
+                $("#modalBody").html(data);
+
+                var form = $("#modalBody").find("form");
+
+                $.validator.unobtrusive.parse(form);
+
+                form.on("submit", function (e) {
+                    e.preventDefault();
+
+                    if (!$(this).valid()) {
+                        return false;
+                    }
+
+                    var formData = new FormData(this);
+
+                    $.ajax({
+                        url: $(this).attr("action"),
+                        type: "POST",
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+
+                        success: function (res) {
+                            if (res.success) {
+                                $("#spaModal").modal("hide");
+                                location.reload();
+                            } else {
+                                alert(res.message);
+                            }
+                        },
+
+                        error: function () {
+                            alert("Unable to complete the operation.");
+                        }
+                    });
+                });
+            }).fail(function () {
+                $("#modalBody").html(
+                    '<div class="alert alert-danger">' +
+                    'Unable to load the reservation form.' +
+                    '</div>'
+                );
+            });
+        }
+
+        function deleteSpa(e, form) {
+            e.preventDefault();
+
+            if (confirm("Are you sure you want to delete this booking?")) {
+                $.post(
+                    $(form).attr("action"),
+                    $(form).serialize(),
+                    function (res) {
+                        if (res.success) {
+                            location.reload();
+                        } else {
+                            alert(res.message || "Delete operation failed.");
+                        }
+                    }
+                ).fail(function () {
+                    alert("Unable to delete this reservation.");
+                });
+            }
+
+            return false;
+        }
+    </script>
+}

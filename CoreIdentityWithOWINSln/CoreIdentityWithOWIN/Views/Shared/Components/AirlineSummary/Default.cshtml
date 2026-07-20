@@ -1,0 +1,165 @@
+﻿@model IEnumerable<CoreIdentityWithOWIN.Models.AirlineSummaryModel>
+
+<style>
+    .airline-summary-card {
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px;
+        background: rgba(6,21,37,0.72);
+    }
+
+    .airline-summary-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 18px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        background: linear-gradient( 90deg, rgba(18,50,80,0.95), rgba(8,31,52,0.95) );
+    }
+
+    .airline-summary-title {
+        margin: 0;
+        color: #ffffff;
+        font-size: 1.08rem;
+        font-weight: 750;
+    }
+
+    .airline-summary-label {
+        padding: 6px 11px;
+        color: #75efd2;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        border: 1px solid rgba(0,214,180,0.26);
+        border-radius: 50px;
+        background: rgba(0,214,180,0.08);
+    }
+
+    .airline-summary-table {
+        margin: 0;
+        color: #d5e4f2;
+    }
+
+        .airline-summary-table thead th {
+            padding: 15px 18px;
+            color: #a9bbce;
+            font-size: 0.77rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            border-color: rgba(255,255,255,0.06);
+            background: rgba(5,19,34,0.76);
+        }
+
+        .airline-summary-table tbody tr {
+            background: rgba(11,31,52,0.80);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+            .airline-summary-table tbody tr:nth-child(even) {
+                background: rgba(7,25,43,0.88);
+            }
+
+            .airline-summary-table tbody tr:hover {
+                background: rgba(25,61,92,0.75);
+            }
+
+        .airline-summary-table tbody td {
+            padding: 16px 18px;
+            color: #c4d4e5;
+            border-color: rgba(255,255,255,0.06);
+            vertical-align: middle;
+        }
+
+    .airline-name {
+        color: #55d8ff;
+        font-weight: 750;
+    }
+
+    .booking-count {
+        min-width: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 11px;
+        color: #06121f;
+        font-size: 0.78rem;
+        font-weight: 800;
+        border-radius: 50px;
+        background: linear-gradient(135deg, #36a8ff, #00d6b4);
+    }
+
+    .revenue-value {
+        color: #69e5bd;
+        font-weight: 750;
+    }
+
+    .no-summary-data {
+        padding: 35px !important;
+        color: #8398af !important;
+        text-align: center;
+    }
+</style>
+
+<section class="airline-summary-card">
+    <header class="airline-summary-header">
+        <h3 class="airline-summary-title">
+            Airline Sales Summary
+        </h3>
+
+        <span class="airline-summary-label">
+            Live Analysis
+        </span>
+    </header>
+
+    <div class="table-responsive">
+        <table class="table airline-summary-table">
+            <thead>
+                <tr>
+                    <th>Airline Name</th>
+                    <th class="text-center">Total Bookings</th>
+                    <th class="text-end">Revenue Collection</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="airline-name">
+                                    @item.AirlineName
+                                </span>
+                            </td>
+
+                            <td class="text-center">
+                                <span class="booking-count">
+                                    @item.Count
+                                </span>
+                            </td>
+
+                            <td class="text-end">
+                                <span class="revenue-value">
+                                    @item.TicketFareCollection.ToString("C")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3"
+                            class="no-summary-data">
+                            No airline summary data is currently available.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,180 @@
+﻿@model FlightReservationViewModel
+
+<style>
+    .route-table-container {
+        overflow: hidden;
+        margin-top: 15px;
+        border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 16px;
+        background: rgba(5,19,34,0.72);
+    }
+
+    .route-table {
+        min-width: 900px;
+        margin: 0;
+        color: #d8e7f5;
+    }
+
+        .route-table thead th {
+            padding: 14px 12px;
+            color: #b2c4d6;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-color: rgba(255,255,255,0.07);
+            background: rgba(13,42,68,0.94);
+            white-space: nowrap;
+        }
+
+        .route-table tbody tr {
+            background: rgba(9,27,47,0.84);
+        }
+
+            .route-table tbody tr:nth-child(even) {
+                background: rgba(6,23,40,0.92);
+            }
+
+            .route-table tbody tr:hover {
+                background: rgba(24,58,88,0.75);
+            }
+
+        .route-table tbody td {
+            padding: 12px;
+            border-color: rgba(255,255,255,0.06);
+            vertical-align: middle;
+        }
+
+    .route-input {
+        min-height: 43px;
+        color: #eaf4ff;
+        border: 1px solid rgba(255,255,255,0.11);
+        border-radius: 10px;
+        background: rgba(3,16,29,0.72);
+        transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .route-input:hover {
+            border-color: rgba(54,168,255,0.42);
+        }
+
+        .route-input:focus {
+            color: #ffffff;
+            border-color: #00d6b4;
+            background: rgba(5,22,39,0.98);
+            box-shadow: 0 0 0 3px rgba(0,214,180,0.09);
+        }
+
+        .route-input option {
+            color: #ffffff;
+            background: #0b1d31;
+        }
+
+    .remove-route-button {
+        min-height: 42px;
+        padding: 9px 14px;
+        color: #ffadbb;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border: 1px solid rgba(255,99,132,0.36);
+        border-radius: 10px;
+        background: rgba(255,99,132,0.08);
+        transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .remove-route-button:hover {
+            color: #ffffff;
+            background: rgba(255,99,132,0.22);
+            transform: translateY(-3px);
+            box-shadow: 0 9px 18px rgba(255,99,132,0.12);
+        }
+</style>
+
+<div class="route-table-container">
+    <div class="table-responsive">
+        <table id="ExTable"
+               class="table route-table">
+
+            <thead>
+                <tr>
+                    <th>Select Flight</th>
+                    <th>Departure City</th>
+                    <th>Arrival City</th>
+                    <th>Duration (Minutes)</th>
+                    <th>Route Fare</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (int i = 0;
+                                i < Model.TransitRouteFlights.Count;
+                                i++)
+                {
+                    <tr>
+                        <td>
+                            <select name="TransitRouteFlights[@i].FlightInfoId"
+                                    class="form-select route-input">
+
+                                <option value="">
+                                    Select Flight
+                                </option>
+
+                                @foreach (var flight in Model.AvailableFlights)
+                                {
+                                    <option value="@flight.FlightInfoId"
+                                            selected="@(flight.FlightInfoId ==
+                                                                                            Model.TransitRouteFlights[i].FlightInfoId)">
+
+                                @flight.FlightNumber
+                            </option>
+                                                        }
+                            </select>
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="TransitRouteFlights[@i].DepartureCity"
+                                   class="form-control route-input"
+                                   value="@Model.TransitRouteFlights[i].DepartureCity" />
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="TransitRouteFlights[@i].ArrivalCity"
+                                   class="form-control route-input"
+                                   value="@Model.TransitRouteFlights[i].ArrivalCity" />
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                   name="TransitRouteFlights[@i].FlightDuration"
+                                   class="form-control route-input"
+                                   value="@Model.TransitRouteFlights[i].FlightDuration" />
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                   name="TransitRouteFlights[@i].RouteFare"
+                                   class="form-control route-input route-fare"
+                                   value="@Model.TransitRouteFlights[i].RouteFare"
+                                   oninput="calculateTotalFare()" />
+                        </td>
+
+                        <td>
+                            <button type="button"
+                                    onclick="DeleteItem(this)"
+                                    class="remove-route-button">
+                                Remove
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<input type="hidden"
+       id="hdnLastIndex"
+       value="@Model.TransitRouteFlights.Count" />
